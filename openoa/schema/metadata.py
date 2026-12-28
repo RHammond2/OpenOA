@@ -180,6 +180,39 @@ ANALYSIS_REQUIREMENTS = {
             "freq": (),
         },
     },
+    "AvailabilityLosses-scada": {
+        "scada": {
+            "columns": ["asset_id", "WMET_HorWdSpd", "WTUR_W", "WMET_HorWdDir"],
+            "freq": _at_least_hourly,
+        },
+        "reanalysis": {
+            "columns": ["WMETR_HorWdSpd", "WMETR_HorWdDir"],
+            "freq": _at_least_hourly,
+        },
+        "asset": {
+            "columns": ["latitude", "longitude", "rated_power"],
+            "freq": (),
+        },
+    },
+    "AvailabilityLosses-tower": {
+        "scada": {
+            "columns": ["asset_id", "WMET_HorWdSpd", "WTUR_W"],
+            "freq": _at_least_hourly,
+        },
+        "status": {"columns": ["asset_id", "status_code"]},
+        "tower": {
+            "columns": ["asset_id", "WMET_HorWdDir", "WMET_HorWdSpd"],
+            "freq": _at_least_hourly,
+        },
+        "reanalysis": {
+            "columns": ["WMETR_HorWdSpd", "WMETR_HorWdDir", "WMETR_AirDen"],
+            "freq": _at_least_hourly,
+        },
+        "asset": {
+            "columns": ["latitude", "longitude", "rated_power"],
+            "freq": (),
+        },
+    },
 }
 
 
@@ -682,11 +715,11 @@ class StatusMetaData(FromDictMixin):
             Additional columns describing the datetime stamps are: `frequency`
         asset_id (str): The turbine identifier column in the status data, by default "asset_id". This data
             should be of type: ``str``.
-        status_id (str): The status code identifier column in the status data, by default "asset_id". This data
+        status_id (str): The status code identifier column in the status data, by default "status_id". This data
             should be of type: ``str``.
-        status_code (str): The status code column in the status data, by default "asset_id". This data
+        status_code (str): The status code column in the status data, by default "status_code". This data
             should be of type: ``str``.
-        status_text (str): The status text description column in the status data, by default "asset_id".
+        status_text (str): The status text description column in the status data, by default "status_text".
             This data should be of type: ``str``.
         frequency (str): The frequency of `time` in the met tower data, by default "10min". The input
             should align with the `Pandas frequency offset aliases`_.
