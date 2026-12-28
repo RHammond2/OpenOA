@@ -199,7 +199,10 @@ ANALYSIS_REQUIREMENTS = {
             "columns": ["asset_id", "WMET_HorWdSpd", "WTUR_W"],
             "freq": _at_least_hourly,
         },
-        "status": {"columns": ["asset_id", "status_code"]},
+        "status": {
+            "columns": ["asset_id", "status_code"],
+            "freq": _at_least_hourly,
+        },
         "tower": {
             "columns": ["asset_id", "WMET_HorWdDir", "WMET_HorWdSpd"],
             "freq": _at_least_hourly,
